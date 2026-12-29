@@ -72,6 +72,12 @@ var SETTINGS_SEARCH = [
   { key: "animations", page: "motion", label: "Animations", terms: ["motion", "reduce", "reduced", "off", "speed", "transitions"] },
   { key: "hoverEffect", page: "motion", label: "Hover effect", terms: ["zoom", "wave", "lift", "glow", "glitch", "highlight", "magnify"] },
   { key: "launchBounce", page: "motion", label: "Launch bounce", terms: ["animation", "starting"] },
+  { key: "launchBounceFrom", page: "motion", label: "Bounce launches from", terms: ["launcher", "launch", "starting", "anywhere"] },
+  { key: "urgentBounce", page: "motion", label: "Attention bounce", terms: ["urgent", "attention", "bounce", "once", "focused"] },
+  { key: "notificationBounce", page: "motion", label: "Notification bounce", terms: ["notification", "urgent", "bounce"] },
+  { key: "attentionHop", page: "motion", label: "Attention hop", terms: ["urgent", "attention", "bounce", "height", "higher"] },
+  { key: "attentionSeconds", page: "motion", label: "Brief bounce", terms: ["urgent", "attention", "bounce", "duration", "seconds", "long"] },
+  { key: "hiddenBounce", page: "motion", label: "Bounce while hidden", terms: ["hidden", "peek", "edge", "bounce", "attention"] },
   { key: "showShadow", page: "motion", label: "Shadow", terms: ["drop", "elevation", "shadow"] },
   { key: "shadowStrength", page: "motion", label: "Shadow strength", terms: ["shadow"] },
   { key: "blurSystem", page: "motion", label: "Blur from system", terms: ["frost", "hyprland"] },
@@ -190,6 +196,13 @@ function dependency(key, r) {
   if (key === "revealDelay") return needs(r.autohide, "autohide", "Choose Autohide or Intelligent visibility to set a reveal delay.")
   if (key === "hideDelay") return needs(r.autohide, "autohide", "Choose Autohide or Intelligent visibility to set a hide delay.")
   if (key === "revealArea") return needs(r.autohide, "autohide", "Choose Autohide or Intelligent visibility to choose where the dock reveals from.")
+  if (key === "hiddenBounce") return needs(r.autohide, "autohide", "Enable Autohide or Intelligent visibility to bounce while hidden.")
+  if (key === "launchBounceFrom") return needs(r.launchBounce, "launchBounce", "Enable Launch bounce to choose where launches bounce.")
+  if (key === "urgentBounce") return needs(r.showUrgentHint, "urgentHint", "Enable Urgent highlights to change attention bouncing.")
+  if (key === "notificationBounce") {
+    if (!r.showUrgentHint) return needs(false, "urgentHint", "Enable Urgent highlights to change notification bouncing.")
+    return needs(r.urgentOnNotification, "urgentOnNotification", "Enable Urgent on notification to change notification bouncing.")
+  }
   if (key === "floatingDock") return needs(r.floatingWatch.available, "", "Floating workspace integration requires a compatible Omarchy shell.")
   if (["badgeStyle", "badgePosition", "badgeColor"].indexOf(key) >= 0)
     return needs(r.showNotificationBadges, "badges", "Enable Notification badges to change badge styling.")
